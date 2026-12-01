@@ -1,0 +1,5 @@
+allowBuilds:
+  cwebp-bin: false
+  esbuild: false
+  mozjpeg: false
+  sharp: false

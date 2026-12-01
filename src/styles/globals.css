@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+
+  /* Gradientes de fondo para modo claro y oscuro */
+  body {
+    @apply text-slate-900 overflow-x-hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 50%, #e0f2fe 100%);
+    background-attachment: fixed;
+  }
+
+  html.dark body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #1e293b 100%);
+    @apply text-white;
+  }
+
+  a {
+    @apply text-accent hover:text-accent hover:opacity-80 transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-slate-900 dark:text-white;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply text-accent font-bold;
+  }
+
+  .section-title {
+    @apply text-4xl sm:text-5xl font-bold mb-12 text-center text-slate-900 dark:text-white;
+  }
+
+  .card-base {
+    @apply bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-xl p-6 transition-all duration-300 hover:border-accent hover:shadow-md dark:hover:shadow-accent/20;
+  }
+
+  .card-hover {
+    @apply card-base hover:shadow-lg hover:-translate-y-2;
+  }
+
+  .btn-gradient {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-gradient-to-r from-accent to-accent/80 hover:from-accent/90 hover:to-accent/70 text-white shadow-lg hover:shadow-xl;
+  }
+
+  .btn-outlined {
+    @apply px-6 py-3 rounded-lg font-semibold border-2 border-accent text-accent hover:bg-accent/10 transition-all duration-300;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+  border-radius: 10px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #475569, #64748b);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #94a3b8, #64748b);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #64748b, #475569);
+}
+
+/* Gradiente para el elemento HTML en modo oscuro */
+html.dark {
+  color-scheme: dark;
+}

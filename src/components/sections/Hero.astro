@@ -1,0 +1,49 @@
+---
+import { PROFILE } from '../../data/portfolio';
+---
+
+<section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+    <div class="animate-fade-in-down mb-6">
+      <h1 class="text-5xl sm:text-7xl font-bold mb-4 text-slate-900 dark:text-white">
+        <span class="text-accent">Jaider Julian</span>
+        <br />
+        <span class="text-4xl sm:text-5xl text-slate-600 dark:text-slate-400">Quintero Rosas</span>
+      </h1>
+    </div>
+
+    <div class="animate-fade-in-up mb-8">
+      <p class="text-xl sm:text-2xl text-accent mb-4 font-semibold">
+        {PROFILE.title}
+      </p>
+      <p class="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto mb-8">
+        {PROFILE.description}
+      </p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-bounce-in">
+      <a
+        href={PROFILE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-gradient inline-block"
+      >
+        Ver GitHub
+      </a>
+      <a
+        href={PROFILE.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outlined inline-block"
+      >
+        Contactar
+      </a>
+    </div>
+
+    <div class="animate-float mt-20">
+      <svg class="w-6 h-6 mx-auto text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </div>
+</section>

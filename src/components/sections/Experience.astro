@@ -1,0 +1,21 @@
+---
+import ExperienceCard from '../cards/ExperienceCard.astro';
+import { EXPERIENCE } from '../../data/portfolio';
+---
+
+<section id="experience" class="py-20 bg-slate-50 dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="section-title">Experiencia Profesional</h2>
+    <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-8">
+      {EXPERIENCE.map((exp, index) => (
+        <ExperienceCard
+          role={exp.role}
+          date={exp.date}
+          company={exp.company}
+          description={exp.description}
+          index={index}
+        />
+      ))}
+    </div>
+  </div>
+</section>

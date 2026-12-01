@@ -1,0 +1,55 @@
+---
+import SkillCard from '../cards/SkillCard.astro';
+import { SKILLS } from '../../data/portfolio';
+---
+
+<section id="skills" class="py-20 bg-slate-50 dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="section-title">Habilidades & Tecnologías</h2>
+
+    <!-- Frontend Skills -->
+    <div class="mb-16">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <i class="devicon-html5-plain text-4xl colored"></i>
+        <h3 class="text-2xl font-bold text-accent text-center">
+          Frontend
+        </h3>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {SKILLS.frontend.map((skill, index) => (
+          <SkillCard name={skill.name} index={index} />
+        ))}
+      </div>
+    </div>
+
+    <!-- IA/ML Skills -->
+    <div class="mb-16">
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <i class="devicon-python-plain text-4xl colored"></i>
+        <h3 class="text-2xl font-bold text-accent text-center">
+          IA & Productividad
+        </h3>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {SKILLS.ia_ml.map((skill, index) => (
+          <SkillCard name={skill.name} index={index} />
+        ))}
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div>
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <i class="devicon-vscode-plain text-4xl colored"></i>
+        <h3 class="text-2xl font-bold text-accent text-center">
+          Herramientas & Otros
+        </h3>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {SKILLS.tools.map((skill, index) => (
+          <SkillCard name={skill.name} index={index} />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
