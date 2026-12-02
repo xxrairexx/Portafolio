@@ -36,6 +36,21 @@ const { title = 'Jaider Julian | Desarrollador Frontend', description = 'Especia
 			* {
 				font-family: 'Space Grotesk', sans-serif;
 			}
+
+			#navContent {
+				transition: padding 300ms ease;
+			}
+
+			#siteNav.is-scrolled #navContent {
+				padding-top: 0.5rem;
+				padding-bottom: 0.5rem;
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				#navContent {
+					transition: none;
+				}
+			}
 		</style>
 
 		<title>{title}</title>
@@ -51,8 +66,8 @@ const { title = 'Jaider Julian | Desarrollador Frontend', description = 'Especia
 	<body class="text-slate-900 dark:text-white overflow-x-hidden">
 		<div class="min-h-screen flex flex-col relative z-10">
 			<!-- Navigation with Gradient -->
-			<nav class="sticky top-0 z-50 backdrop-blur-lg bg-gradient-to-r from-white/90 to-blue-50/90 dark:from-slate-950/90 dark:to-slate-900/90 border-b border-slate-200 dark:border-slate-800/50 shadow-sm">
-				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+			<nav id="siteNav" class="sticky top-0 z-50 backdrop-blur-lg bg-gradient-to-r from-white/90 to-blue-50/90 dark:from-slate-950/90 dark:to-slate-900/90 border-b border-slate-200 dark:border-slate-800/50 shadow-sm">
+				<div id="navContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
 					<a href="/" class="text-2xl font-bold text-accent hover:opacity-80 transition-all">
 						&lt;JJ /&gt;
 					</a>
@@ -136,6 +151,15 @@ const { title = 'Jaider Julian | Desarrollador Frontend', description = 'Especia
 		</div>
 
 		<script>
+			const siteNav = document.getElementById('siteNav');
+
+			function updateNavOnScroll() {
+				siteNav?.classList.toggle('is-scrolled', window.scrollY > 50);
+			}
+
+			window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+			updateNavOnScroll();
+
 			function initThemeToggle() {
 				// Usar un pequeño delay para garantizar que el DOM esté listo
 				setTimeout(() => {
