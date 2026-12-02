@@ -3,6 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --accent-primary: 26 67 119;
+    --accent-secondary: 3 105 161;
+  }
+
+  
+  html.dark {
+    --accent-primary: 147 197 253;
+    --accent-secondary: 56 189 248;
+    color-scheme: dark;
+  }
+
   * {
     @apply scroll-smooth;
   }
@@ -10,20 +22,25 @@
   /* Gradientes de fondo para modo claro y oscuro */
   body {
     @apply text-slate-900 overflow-x-hidden;
-    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 50%, #e0f2fe 100%);
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14, 165, 233, 0.12), transparent), linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #f0f9ff 100%);
     background-attachment: fixed;
   }
 
   html.dark body {
-    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #1e293b 100%);
+    background: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(30, 41, 59, 0.55), transparent), linear-gradient(135deg, #05070c 0%, #090d16 50%, #0c1220 100%);
     @apply text-white;
   }
 
   a {
-    @apply text-accent hover:text-accent hover:opacity-80 transition-colors duration-300;
+    @apply transition-colors duration-300;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-bold text-slate-900 dark:text-white;
   }
 }
@@ -46,7 +63,7 @@
   }
 
   .btn-gradient {
-    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-gradient-to-r from-accent to-accent/80 hover:from-accent/90 hover:to-accent/70 text-white shadow-lg hover:shadow-xl;
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-accent text-white dark:text-slate-950 hover:opacity-90 shadow-lg hover:shadow-xl;
   }
 
   .btn-outlined {
@@ -89,3 +106,36 @@
 html.dark {
   color-scheme: dark;
 }
+
+
+.animated-gradient {
+  background: linear-gradient(
+    50deg,
+    #1e40af,
+    #1ab3f4,
+    #376bfa,
+    #1e40af
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradient-move 4s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-move {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-gradient {
+    animation: none;
+  }
+}
+

@@ -1,13 +1,16 @@
 ---
-import '../styles/globals.css';
-import { PROFILE } from '../data/portfolio';
+import "../styles/globals.css";
+import { PROFILE } from "../data/portfolio";
 
 interface Props {
 	title?: string;
 	description?: string;
 }
 
-const { title = 'Jaider Julian | Desarrollador Frontend', description = 'Especialista en IA y Supercomputación' } = Astro.props;
+const {
+	title = "Jaider Julian | Desarrollador Frontend",
+	description = "Especialista en IA y Supercomputación",
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -30,11 +33,14 @@ const { title = 'Jaider Julian | Desarrollador Frontend', description = 'Especia
 		/>
 
 		<!-- Devicon Icons CDN -->
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css"
+		/>
 
 		<style>
 			* {
-				font-family: 'Space Grotesk', sans-serif;
+				font-family: "Space Grotesk", sans-serif;
 			}
 		</style>
 
@@ -42,38 +48,57 @@ const { title = 'Jaider Julian | Desarrollador Frontend', description = 'Especia
 
 		<script is:inline>
 			// Detectar preferencia guardada o preferencia del sistema
-			const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-			if (theme === 'dark') {
-				document.documentElement.classList.add('dark');
+			const theme =
+				localStorage.getItem("theme") ||
+				(window.matchMedia("(prefers-color-scheme: dark)").matches
+					? "dark"
+					: "light");
+			if (theme === "dark") {
+				document.documentElement.classList.add("dark");
 			}
 		</script>
 	</head>
 	<body class="text-slate-900 dark:text-white overflow-x-hidden">
 		<div class="min-h-screen flex flex-col relative z-10">
 			<!-- Navigation with Gradient -->
-			<nav class="sticky top-0 z-50 backdrop-blur-lg bg-gradient-to-r from-white/90 to-blue-50/90 dark:from-slate-950/90 dark:to-slate-900/90 border-b border-slate-200 dark:border-slate-800/50 shadow-sm">
-				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-					<a href="/" class="text-2xl font-bold text-accent hover:opacity-80 transition-all">
+			<nav id="siteNav" class="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800/50 shadow-sm">
+				<div  id="navContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+					<a
+						href="/"
+						class="text-3xl font-bold text-accent hover:opacity-80 transition-all"
+					>
 						&lt;JJ /&gt;
 					</a>
 					<ul class="hidden md:flex gap-8 text-sm">
 						<li>
-							<a href="#experience" class="hover:text-accent transition-colors duration-300">
+							<a
+								href="#experience"
+								class="hover:text-accent transition-colors duration-300"
+							>
 								Experiencia
 							</a>
 						</li>
 						<li>
-							<a href="#projects" class="hover:text-accent transition-colors duration-300">
+							<a
+								href="#projects"
+								class="hover:text-accent transition-colors duration-300"
+							>
 								Proyectos
 							</a>
 						</li>
 						<li>
-							<a href="#skills" class="hover:text-accent transition-colors duration-300">
+							<a
+								href="#skills"
+								class="hover:text-accent transition-colors duration-300"
+							>
 								Habilidades
 							</a>
 						</li>
 						<li>
-							<a href="#contact" class="hover:text-accent transition-colors duration-300">
+							<a
+								href="#contact"
+								class="hover:text-accent transition-colors duration-300"
+							>
 								Contacto
 							</a>
 						</li>
@@ -82,18 +107,57 @@ const { title = 'Jaider Julian | Desarrollador Frontend', description = 'Especia
 						<!-- Theme Toggle Button -->
 						<button
 							id="themeToggle"
-							class="p-2 rounded-lg bg-gradient-to-br from-blue-100 to-blue-200 dark:from-indigo-800 dark:to-slate-800 text-slate-900 dark:text-white hover:opacity-90 hover:shadow-lg transition-all duration-300"
+							class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:opacity-80 transition-opacity duration-300"
 							aria-label="Cambiar tema"
 						>
-							<svg id="sunIcon" class="w-6 h-6 hidden dark:block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-								<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25M12 18.75V21M4.219 4.219l1.591 1.591M18.19 18.19l1.591 1.591M3 12h2.25M18.75 12H21M4.219 19.781l1.591-1.591M18.19 5.81l1.591-1.591M12 15.75A3.75 3.75 0 1 0 12 8.25a3.75 3.75 0 0 0 0 7.5z" />
+							<svg
+								id="sunIcon"
+								class="w-6 h-6 hidden dark:block"
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke-width="1.5"
+								stroke="currentColor"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="M12 3v2.25M12 18.75V21M4.219 4.219l1.591 1.591M18.19 18.19l1.591 1.591M3 12h2.25M18.75 12H21M4.219 19.781l1.591-1.591M18.19 5.81l1.591-1.591M12 15.75A3.75 3.75 0 1 0 12 8.25a3.75 3.75 0 0 0 0 7.5z"
+								/>
 							</svg>
-							<svg id="moonIcon" class="w-6 h-6 block dark:hidden" fill="currentColor" viewBox="0 0 24 24">
+							<svg
+								id="moonIcon"
+								class="w-6 h-6 block dark:hidden"
+								fill="currentColor"
+								viewBox="0 0 24 24"
+							>
 								<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
 							</svg>
 						</button>
-						<a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="text-accent hover:opacity-80 transition-all duration-300">
-							<i class="devicon-github-original w-6 h-6 text-2xl"></i>
+						<a
+							href={PROFILE.cv}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Ver hoja de vida (se abre en otra pestaña)"
+							title="Ver hoja de vida"
+							class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:opacity-80 transition-opacity duration-300"
+						>
+							<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+								<path d="M14 2v5a1 1 0 0 0 1 1h5" />
+								<path d="M16 22a4 4 0 0 0-8 0" />
+								<circle cx="12" cy="15" r="3" />
+							</svg>
+						</a>
+
+						<a
+							href={PROFILE.github}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Ver perfil de GitHub"
+							class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:opacity-80 transition-opacity duration-300"
+						>
+							<i class="devicon-github-original text-2xl leading-none" aria-hidden="true"></i>
 						</a>
 					</div>
 				</div>
@@ -105,58 +169,115 @@ const { title = 'Jaider Julian | Desarrollador Frontend', description = 'Especia
 			</main>
 
 			<!-- Footer with Gradient -->
-			<footer class="border-t border-slate-200 dark:border-slate-800/50 bg-gradient-to-b from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-950 shadow-lg">
+			<footer class="border-t border-slate-200 dark:border-slate-800/50 bg-white/50 dark:bg-slate-950/60">
 				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 					<div class="grid md:grid-cols-3 gap-8 mb-8">
 						<div>
-							<h3 class="font-bold text-lg mb-4 text-accent">Contacto</h3>
+							<h3 class="font-bold text-lg mb-4 text-accent">
+								Contacto
+							</h3>
 							<ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-								<li><a href={`mailto:${PROFILE.email}`} class="hover:text-accent transition-colors">{PROFILE.email}</a></li>
-								<li><a href={`tel:+57${PROFILE.phone}`} class="hover:text-accent transition-colors">+57 {PROFILE.phone}</a></li>
-								<li><a href={PROFILE.whatsapp} target="_blank" class="hover:text-accent transition-colors">WhatsApp</a></li>
+								<li>
+									<a
+										href={`mailto:${PROFILE.email}`}
+										class="hover:text-accent transition-colors"
+									>
+										{PROFILE.email}
+									</a>
+								</li>
+								<li>
+									<a
+										href={`tel:+57${PROFILE.phone}`}
+										class="hover:text-accent transition-colors"
+									>
+										+57 {PROFILE.phone}
+									</a>
+								</li>
+								<li>
+									<a
+										href={PROFILE.whatsapp}
+										target="_blank"
+										class="hover:text-accent transition-colors"
+									>
+										WhatsApp
+									</a>
+								</li>
 							</ul>
 						</div>
 						<div>
-							<h3 class="font-bold text-lg mb-4 text-accent">Enlaces</h3>
+							<h3 class="font-bold text-lg mb-4 text-accent">
+								Enlaces
+							</h3>
 							<ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-								<li><a href={PROFILE.github} target="_blank" class="hover:text-accent transition-colors">GitHub</a></li>
+								<li>
+									<a
+										href={PROFILE.github}
+										target="_blank"
+										class="hover:text-accent transition-colors"
+									>
+										GitHub
+									</a>
+								</li>
 							</ul>
 						</div>
 						<div>
-							<h3 class="font-bold text-lg mb-4 text-accent">Stack</h3>
-							<p class="text-sm text-slate-600 dark:text-slate-400">Astro • Tailwind CSS • JavaScript • Python</p>
+							<h3 class="font-bold text-lg mb-4 text-accent">
+								Stack
+							</h3>
+							<p class="text-sm text-slate-600 dark:text-slate-400">
+								Astro • Tailwind CSS • JavaScript • Python
+							</p>
 						</div>
 					</div>
 					<div class="border-t border-slate-200 dark:border-slate-800 pt-8 text-center text-slate-500 dark:text-slate-400 text-sm">
-						<p>&copy; 2026 Jaider Julian Quintero. Todos los derechos reservados.</p>
-						
+						<p>
+							&copy; 2026 Jaider Julian Quintero. Todos los
+							derechos reservados.
+						</p>
 					</div>
 				</div>
 			</footer>
 		</div>
 
 		<script>
+			const siteNav = document.getElementById("siteNav");
+
+			function updateNavOnScroll() {
+				// Añade la clase después de bajar 50 píxeles;
+				// la elimina al volver cerca del inicio.
+				siteNav?.classList.toggle("is-scrolled", window.scrollY > 50);
+			}
+
+			window.addEventListener("scroll", updateNavOnScroll, {
+				passive: true,
+			});
+
+			// Ajusta la barra si la página se carga ya desplazada.
+			updateNavOnScroll();
+
 			function initThemeToggle() {
 				// Usar un pequeño delay para garantizar que el DOM esté listo
 				setTimeout(() => {
-					const button = document.getElementById('themeToggle');
+					const button = document.getElementById("themeToggle");
 					const root = document.documentElement;
 
 					function toggleTheme() {
-						const isDark = root.classList.toggle('dark');
-						localStorage.setItem('theme', isDark ? 'dark' : 'light');
+						const isDark = root.classList.toggle("dark");
+						localStorage.setItem(
+							"theme",
+							isDark ? "dark" : "light",
+						);
 					}
 
 					// Agregar listener con validación
 					if (button) {
-						button.addEventListener('click', toggleTheme);
-			
+						button.addEventListener("click", toggleTheme);
 					}
 				}, 100);
 			}
 
-			if (document.readyState === 'loading') {
-				document.addEventListener('DOMContentLoaded', initThemeToggle);
+			if (document.readyState === "loading") {
+				document.addEventListener("DOMContentLoaded", initThemeToggle);
 			} else {
 				initThemeToggle();
 			}

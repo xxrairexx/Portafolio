@@ -24,9 +24,10 @@ export default {
           950: '#0a0a0a',
         },
         accent: {
-          light: '#e0e7ff',
-          DEFAULT: '#6366f1',
-          dark: '#4f46e5',
+          light: '#dbeafe',
+          DEFAULT: 'rgb(var(--accent-primary) / <alpha-value>)',
+          dark: '#1a4377',
+          secondary: 'rgb(var(--accent-secondary) / <alpha-value>)',
         },
       },
       animation: {

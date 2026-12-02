@@ -1,14 +1,16 @@
 // Tu información profesional - Jaider Julian Quintero Rosas
 export const PROFILE = {
-  name: "Jaider Julian Quintero Rosas",
-  title: "Desarrollador Frontend | Especialista en IA y Supercomputación",
-  description: "Creo interfaces modernas e intuitivas con HTML, CSS, JavaScript y Astro. Especializado en integración de modelos de IA. Participante activo del semillero CAGE-SC3 de supercomputación en UIS.",
+  welcome: "Hey, Soy ",
+  name: "Jaider Quintero",
+  title: "Programador Junior | Diseñador apacionado por la tecnología",
+  description: "Construyo interfaces modernas y prototipos como la mejor forma de aprender haciendo. Me apasiona seguir de cerca hacia dónde va la tecnología y entender cómo funcionan las cosas por dentro. Desde niño practiqué ajedrez, lo que me dejó el hábito de pensar varios pasos adelante, analizar patrones y disfrutar resolviendo problemas complejos.",
   email: "jaiderjulian0711@gmail.com",
   phone: "3223016737",
   location: "Bucaramanga, Colombia",
   github: "https://github.com/xxrairexx",
   linkedin: "https://linkedin.com/in/jaiderjulian",
   whatsapp: "https://wa.me/573223016737",
+  cv: "https://drive.google.com/file/d/1uK5WBG2BUU4CK2KLrzdApUTrKZyyGvvo/view?usp=sharing",
 };
 
 export const EXPERIENCE = [
