@@ -1,6 +1,6 @@
 ---
 import "../styles/globals.css";
-import { PROFILE } from "../data/portfolio";
+import { PROFILE } from "../data/portfolio.ts";
 
 interface Props {
 	title?: string;
@@ -9,7 +9,7 @@ interface Props {
 
 const {
 	title = "Jaider Julian | Desarrollador Frontend",
-	description = "Especialista en IA y Supercomputación",
+	description = "Portafolio de Jaider Quintero, estudiante de Ingeniería de Sistemas en la UIS y creador de aplicaciones independientes. Conoce sus proyectos, experiencia y tecnologías.",
 } = Astro.props;
 ---
 
@@ -183,23 +183,6 @@ const {
 										class="hover:text-accent transition-colors"
 									>
 										{PROFILE.email}
-									</a>
-								</li>
-								<li>
-									<a
-										href={`tel:+57${PROFILE.phone}`}
-										class="hover:text-accent transition-colors"
-									>
-										+57 {PROFILE.phone}
-									</a>
-								</li>
-								<li>
-									<a
-										href={PROFILE.whatsapp}
-										target="_blank"
-										class="hover:text-accent transition-colors"
-									>
-										WhatsApp
 									</a>
 								</li>
 							</ul>

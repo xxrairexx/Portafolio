@@ -8,7 +8,6 @@
     --accent-secondary: 3 105 161;
   }
 
-  
   html.dark {
     --accent-primary: 147 197 253;
     --accent-secondary: 56 189 248;
@@ -139,3 +138,11 @@ html.dark {
   }
 }
 
+
+:focus-visible { outline: 3px solid rgb(var(--accent-primary)); outline-offset: 3px; }
+html:not(.dark) .animated-gradient { background-image: linear-gradient(50deg,#1e40af,#0369a1,#334bc2,#1e40af); }
+.dark .animated-gradient { background-image: linear-gradient(50deg,#93c5fd,#38bdf8,#a5b4fc,#93c5fd); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .card-hover:hover { transform: none; }
+}

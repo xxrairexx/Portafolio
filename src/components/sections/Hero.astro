@@ -1,5 +1,5 @@
 ---
-import { PROFILE } from "../../data/portfolio";
+import { PROFILE } from "../../data/portfolio.ts";
 ---
 
 <section class="min-h-screen flex items-center justify-center relative overflow-hidden py-20">
@@ -16,7 +16,7 @@ import { PROFILE } from "../../data/portfolio";
       <p class="text-xl sm:text-2xl text-accent mb-4 font-semibold">
         {PROFILE.title}
       </p>
-      <p class="hero-description max-w-3xl mx-auto mb-8 text-lg sm:text-xl md:text-2xl leading-relaxed text-slate-500 dark:text-slate-400">
+      <p class="hero-description max-w-3xl mx-auto mb-8 text-lg sm:text-xl md:text-2xl leading-relaxed text-slate-700 dark:text-slate-400">
         Construyo <strong>interfaces modernas y prototipos</strong> como la mejor forma de <strong>aprender haciendo.</strong>
         Me apasiona seguir de cerca hacia dónde va la tecnología y entender cómo funcionan las cosas por dentro.
         Desde niño practiqué <strong>ajedrez</strong>, lo que me dejó el hábito de <strong>pensar varios pasos adelante</strong>,
@@ -34,9 +34,7 @@ import { PROFILE } from "../../data/portfolio";
         Ver GitHub
       </a>
       <a
-        href={PROFILE.whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={`mailto:${PROFILE.email}`}
         class="btn-outlined inline-block"
       >
         Contactar
@@ -102,7 +100,10 @@ import { PROFILE } from "../../data/portfolio";
       canvas!.width = Math.round(width * scale);
       canvas!.height = Math.round(height * scale);
       context!.setTransform(scale, 0, 0, scale, 0, 0);
-      const count = Math.min(100, Math.round(width * height / 18000));
+      const isDark = document.documentElement.classList.contains('dark');
+      const count = isDark
+        ? Math.min(100, Math.round(width * height / 18000))
+        : Math.min(130, Math.round(width * height / 11000));
       points = Array.from({ length: count }, () => ({
         x: Math.random() * width, y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
@@ -112,6 +113,8 @@ import { PROFILE } from "../../data/portfolio";
 
     function draw() {
       context!.clearRect(0, 0, width, height);
+      const isDark = document.documentElement.classList.contains('dark');
+      const color = isDark ? '96, 165, 250' : '37, 99, 190';
       for (let i = 0; i < points.length; i++) {
         const p = points[i];
         if (!motion.matches) {
@@ -119,19 +122,19 @@ import { PROFILE } from "../../data/portfolio";
           if (p.x < 0 || p.x > width) p.vx *= -1;
           if (p.y < 0 || p.y > height) p.vy *= -1;
         }
-        context!.fillStyle = 'rgba(96, 165, 250, .6)';
+        context!.fillStyle = `rgba(${color}, ${isDark ? 0.6 : 0.75})`;
         context!.beginPath(); context!.arc(p.x, p.y, 1.8, 0, Math.PI * 2); context!.fill();
         for (let j = i + 1; j < points.length; j++) {
           const other = points[j];
           const distance = Math.hypot(p.x - other.x, p.y - other.y);
           if (distance < 120) {
-            context!.strokeStyle = `rgba(96, 165, 250, ${0.35 * (1 - distance / 120)})`;
+            context!.strokeStyle = `rgba(${color}, ${(isDark ? 0.35 : 0.48) * (1 - distance / 120)})`;
             context!.beginPath(); context!.moveTo(p.x, p.y); context!.lineTo(other.x, other.y); context!.stroke();
           }
         }
         const distance = Math.hypot(p.x - pointer.x, p.y - pointer.y);
         if (distance < 160) {
-          context!.strokeStyle = `rgba(96, 165, 250, ${0.5 * (1 - distance / 160)})`;
+          context!.strokeStyle = `rgba(${color}, ${(isDark ? 0.5 : 0.6) * (1 - distance / 160)})`;
           context!.beginPath(); context!.moveTo(p.x, p.y); context!.lineTo(pointer.x, pointer.y); context!.stroke();
         }
       }
@@ -153,6 +156,7 @@ import { PROFILE } from "../../data/portfolio";
       if (motion.matches) render();
     });
     new ResizeObserver(resize).observe(section);
+    new MutationObserver(resize).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; render(); }).observe(section);
     motion.addEventListener('change', render);
     document.addEventListener('visibilitychange', render);
