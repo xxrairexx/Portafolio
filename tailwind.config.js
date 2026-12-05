@@ -1,43 +1,24 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Space Grotesk"', 'sans-serif'],
+      },
       colors: {
-        primary: {
-          50: '#fafafa',
-          100: '#f5f5f5',
-          200: '#e5e5e5',
-          300: '#d4d4d4',
-          400: '#a3a3a3',
-          500: '#737373',
-          600: '#525252',
-          700: '#404040',
-          800: '#262626',
-          900: '#171717',
-          950: '#0a0a0a',
-        },
-        dark: {
-          100: '#f5f5f5',
-          400: '#a3a3a3',
-          800: '#262626',
-          950: '#0a0a0a',
-        },
+        // El color de acento cambia con el tema mediante la variable --accent-primary (globals.css).
         accent: {
-          light: '#dbeafe',
           DEFAULT: 'rgb(var(--accent-primary) / <alpha-value>)',
-          dark: '#1a4377',
-          secondary: 'rgb(var(--accent-secondary) / <alpha-value>)',
         },
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-in',
         'fade-in-up': 'fadeInUp 0.8s ease-out',
         'fade-in-down': 'fadeInDown 0.8s ease-out',
-        'slide-in-left': 'slideInLeft 0.8s ease-out',
-        'slide-in-right': 'slideInRight 0.8s ease-out',
         'bounce-in': 'bounceIn 0.6s ease-out',
-        'float': 'float 3s ease-in-out infinite',
+        float: 'float 3s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -52,14 +33,6 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(-30px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        slideInLeft: {
-          '0%': { opacity: '0', transform: 'translateX(-60px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        slideInRight: {
-          '0%': { opacity: '0', transform: 'translateX(60px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
         bounceIn: {
           '0%': { opacity: '0', transform: 'scale(0.8)' },
           '50%': { opacity: '1', transform: 'scale(1.05)' },
@@ -72,5 +45,4 @@ export default {
       },
     },
   },
-  darkMode: 'class',
 };

@@ -1,0 +1,80 @@
+---
+import { NAV_LINKS, PROFILE } from "../../data";
+---
+
+<nav
+  id="siteNav"
+  class="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800/50 shadow-sm"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <a href="/" class="text-3xl font-bold text-accent hover:opacity-80 transition-all">
+      &lt;JJ /&gt;
+    </a>
+
+    <ul class="hidden md:flex gap-8 text-sm">
+      {
+        NAV_LINKS.map((link) => (
+          <li>
+            <a href={link.href} class="hover:text-accent transition-colors duration-300">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex gap-4 items-center">
+      <button id="themeToggle" class="icon-btn" aria-label="Cambiar tema">
+        <svg
+          class="w-6 h-6 hidden dark:block"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3v2.25M12 18.75V21M4.219 4.219l1.591 1.591M18.19 18.19l1.591 1.591M3 12h2.25M18.75 12H21M4.219 19.781l1.591-1.591M18.19 5.81l1.591-1.591M12 15.75A3.75 3.75 0 1 0 12 8.25a3.75 3.75 0 0 0 0 7.5z"
+          ></path>
+        </svg>
+        <svg
+          class="w-6 h-6 block dark:hidden"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <a
+        href={PROFILE.cv}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ver hoja de vida (se abre en otra pestaña)"
+        title="Ver hoja de vida"
+        class="icon-btn"
+      >
+        <svg
+          class="w-6 h-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+          <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+          <path d="M16 22a4 4 0 0 0-8 0"></path>
+          <circle cx="12" cy="15" r="3"></circle>
+        </svg>
+      </a>
+    </div>
+  </div>
+</nav>

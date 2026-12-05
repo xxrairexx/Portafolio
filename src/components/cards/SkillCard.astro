@@ -1,13 +1,14 @@
 ---
+import type { Skill } from "../../data";
 import { getSkillIcon } from "../../utils/skillIcons";
-import type { Skill } from "../../data/portfolio.ts";
-const { name, category } = Astro.props as Skill;
+
+type Props = Skill;
+
+const { name, category } = Astro.props;
 ---
 
 <li class="card-base grid justify-items-center gap-2 text-center">
   <i class={`${getSkillIcon(name)} text-4xl`} aria-hidden="true"></i>
   <h3 class="text-lg">{name}</h3>
-  <span class="rounded-full bg-accent/10 px-2 text-sm text-accent">
-    {category}
-  </span>
+  <span class="rounded-full bg-accent/10 px-2 text-sm text-accent">{category}</span>
 </li>

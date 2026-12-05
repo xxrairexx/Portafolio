@@ -1,155 +1,76 @@
 ---
-import SkillCard from '../cards/SkillCard.astro';
-import { SKILLS } from '../../data/portfolio.ts';
+import SkillCard from "../cards/SkillCard.astro";
+import CarouselButton from "../ui/CarouselButton.astro";
+import Section from "../ui/Section.astro";
+import { SKILLS } from "../../data";
+
+// La lista se renderiza dos veces para lograr el bucle infinito; la copia se oculta a lectores de pantalla.
+const copies = [false, true];
 ---
-<section id="skills" aria-labelledby="skills-title" class="py-20 bg-white/40 dark:bg-slate-950/30">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 id="skills-title" class="section-title">Habilidades & Tecnologías</h2>
-    <div class="carousel">
-      <button type="button" data-direction="-1" aria-label="Acelerar hacia la izquierda" aria-controls="skill-track">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 12h16m-7-7 7 7-7 7" />
-        </svg>
-      </button>
-      <div class="viewport" id="skill-track" tabindex="0" role="region" aria-label="Habilidades por tecnología" aria-describedby="skill-help">
-        <div class="belt">
-          {[false, true].map(copy => <ul aria-hidden={copy}>{SKILLS.map(skill => <SkillCard {...skill} />)}</ul>)}
-        </div>
+
+<Section id="skills" title="Habilidades & Tecnologías">
+  <div class="carousel">
+    <CarouselButton direction={-1} label="Acelerar hacia la izquierda" controls="skill-track" />
+    <div
+      class="viewport"
+      id="skill-track"
+      tabindex="0"
+      role="region"
+      aria-label="Habilidades por tecnología"
+      aria-describedby="skill-help"
+    >
+      <div class="belt">
+        {copies.map((hidden) => <ul aria-hidden={hidden}>{SKILLS.map((skill) => <SkillCard {...skill} />)}</ul>)}
       </div>
-      <button type="button" data-direction="1" aria-label="Acelerar hacia la derecha" aria-controls="skill-track">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 12h16m-7-7 7 7-7 7" />
-        </svg>
-      </button>
     </div>
-    <p id="skill-help" class="sr-only">Toca las tarjetas o pulsa espacio para pausar o reanudar. Usa las flechas para acelerar en cada dirección.</p>
-    <span class="sr-only" data-status aria-live="polite"></span>
+    <CarouselButton direction={1} label="Acelerar hacia la derecha" controls="skill-track" />
   </div>
-</section>
+  <p id="skill-help" class="sr-only">
+    Toca las tarjetas o pulsa espacio para pausar o reanudar. Usa las flechas para acelerar en cada dirección.
+  </p>
+  <span class="sr-only" data-status aria-live="polite"></span>
+</Section>
+
 <style>
-  .carousel { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: .5rem; align-items: center; }
-  button {
-    touch-action: manipulation; user-select: none;
-    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
-    color: rgb(var(--accent-primary)); border: 1px solid rgb(var(--accent-primary) / .45);
-    background: rgb(var(--accent-primary) / .08); backdrop-filter: blur(8px);
-    box-shadow: 0 0 12px rgb(59 130 246 / .18);
+  .carousel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: center;
   }
-  button:is(:hover, :focus-visible) { background: rgb(var(--accent-primary) / .16); }
-  button[data-direction="-1"] svg { transform: rotate(180deg); }
-  .viewport { --count: 1; overflow: hidden; container-type: inline-size; cursor: pointer; touch-action: pan-y pinch-zoom; }
-  .belt, ul { display: flex; width: max-content; }
-  ul { gap: 1rem; padding: .5rem 1rem .5rem 0; }
-  ul > :global(li) { width: calc((100cqw + 1rem) / var(--count) - 1rem); }
-  @media (min-width: 640px) { .viewport { --count: 3; } }
-  @media (min-width: 1024px) { .viewport { --count: 5; } }
+  .viewport {
+    --count: 1;
+    overflow: hidden;
+    container-type: inline-size;
+    cursor: pointer;
+    touch-action: pan-y pinch-zoom;
+  }
+  .belt,
+  ul {
+    display: flex;
+    width: max-content;
+  }
+  ul {
+    gap: 1rem;
+    padding: 0.5rem 1rem 0.5rem 0;
+  }
+  ul > :global(li) {
+    width: calc((100cqw + 1rem) / var(--count) - 1rem);
+  }
+  @media (min-width: 640px) {
+    .viewport {
+      --count: 3;
+    }
+  }
+  @media (min-width: 1024px) {
+    .viewport {
+      --count: 5;
+    }
+  }
 </style>
+
 <script>
-  const carousel = document.querySelector<HTMLElement>('#skills .carousel')!;
-  const viewport = carousel.querySelector<HTMLElement>('.viewport')!;
-  const belt = viewport.querySelector<HTMLElement>('.belt')!;
-  const group = belt.querySelector('ul')!;
-  const status = document.querySelector<HTMLElement>('#skills [data-status]')!;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = motion.matches;
-  let width = 0;
-  let offset = 0;
-  const cruiseSpeed = .032; // Pixels per millisecond.
-  let speed = cruiseSpeed;
-  let boostDirection = 1;
-  let boostUntil = 0;
-  let lastFrame = 0;
-  let frame = 0;
-  let visible = false;
-  function paint() {
-    if (!width) return;
-    offset = ((offset % width) + width) % width;
-    belt.style.transform = 'translateX(' + (offset - width) + 'px)';
-  }
-  function tick(time: number) {
-    const elapsed = lastFrame ? Math.min(time - lastFrame, 64) : 0;
-    const boosting = time < boostUntil;
-    if (paused && !boosting) { speed = 0; return; }
-    const target = boosting ? boostDirection * cruiseSpeed * 6 : boostDirection * cruiseSpeed;
-    speed += (target - speed) * (1 - Math.exp(-elapsed / 180));
-    offset += speed * elapsed;
-    lastFrame = time;
-    paint();
-    frame = requestAnimationFrame(tick);
-  }
-  function update() {
-    cancelAnimationFrame(frame);
-    lastFrame = 0;
-    if (visible && (!paused || performance.now() < boostUntil) && !document.hidden) frame = requestAnimationFrame(tick);
-    viewport.title = paused ? 'Reanudar carrusel' : 'Pausar carrusel';
-  }
-  function toggle() {
-    boostUntil = 0;
-    paused = !paused;
-    status.textContent = paused ? 'Carrusel pausado' : 'Carrusel en movimiento';
-    update();
-  }
-  function accelerate(direction: number, held = false) {
-    if (paused && performance.now() >= boostUntil) speed = 0;
-    boostDirection = direction;
-    boostUntil = held ? Infinity : performance.now() + 1000;
-    update();
-  }
-  new ResizeObserver(() => {
-    const next = group.getBoundingClientRect().width;
-    if (width) offset *= next / width;
-    width = next;
-    paint();
-  }).observe(group);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(viewport);
-  function release() {
-    if (boostUntil !== Infinity) return;
-    boostUntil = 0;
-    update();
-  }
-  window.addEventListener('blur', release);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) release();
-    update();
-  });
-  motion.addEventListener('change', () => { paused = motion.matches; update(); });
-  carousel.querySelectorAll<HTMLButtonElement>('[data-direction]').forEach(button => {
-    const direction = Number(button.dataset.direction);
-    button.onpointerdown = event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      button.setPointerCapture(event.pointerId);
-      accelerate(direction, true);
-    };
-    button.onlostpointercapture = release;
-    button.onpointercancel = release;
-    button.onpointerup = release;
-    button.onblur = release;
-    button.onkeydown = event => {
-      if (![' ', 'Enter'].includes(event.key)) return;
-      event.preventDefault();
-      if (!event.repeat) accelerate(direction, true);
-    };
-    button.onkeyup = event => {
-      if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); release(); }
-    };
-    button.onclick = event => { if (event.detail === 0) accelerate(direction); };
-  });
-  let startX = 0;
-  let swiped = false;
-  viewport.onpointerdown = event => { startX = event.clientX; swiped = false; };
-  viewport.onpointerup = event => {
-    const delta = event.clientX - startX;
-    swiped = Math.abs(delta) > 32;
-    if (swiped) accelerate(Math.sign(delta));
-  };
-  viewport.onclick = () => { if (!swiped) toggle(); };
-  viewport.onkeydown = event => {
-    if (![' ', 'Enter', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    if (event.repeat) return;
-    if (event.key.startsWith('Arrow')) accelerate(event.key === 'ArrowRight' ? 1 : -1, true);
-    else toggle();
-  };
-  viewport.onkeyup = event => { if (event.key.startsWith('Arrow')) release(); };
-  viewport.onblur = release;
+  import { initSkillsCarousel } from "../../scripts/skillsCarousel";
+
+  initSkillsCarousel();
 </script>

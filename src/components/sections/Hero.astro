@@ -1,9 +1,12 @@
 ---
-import { PROFILE } from "../../data/portfolio.ts";
+import { PROFILE } from "../../data";
 ---
 
 <section class="min-h-screen flex items-center justify-center relative overflow-hidden py-20">
-  <canvas class="hero-network" aria-hidden="true"></canvas>
+  <canvas
+    data-hero-network
+    class="absolute inset-0 h-full w-full pointer-events-none"
+    aria-hidden="true"></canvas>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
     <div class="animate-fade-in-down mb-6">
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
@@ -13,152 +16,37 @@ import { PROFILE } from "../../data/portfolio.ts";
     </div>
 
     <div class="animate-fade-in-up mb-8">
-      <p class="text-xl sm:text-2xl text-accent mb-4 font-semibold">
-        {PROFILE.title}
-      </p>
-      <p class="hero-description max-w-3xl mx-auto mb-8 text-lg sm:text-xl md:text-2xl leading-relaxed text-slate-700 dark:text-slate-400">
-        Construyo <strong>interfaces modernas y prototipos</strong> como la mejor forma de <strong>aprender haciendo.</strong>
-        Me apasiona seguir de cerca hacia dónde va la tecnología y entender cómo funcionan las cosas por dentro.
-        Desde niño practiqué <strong>ajedrez</strong>, lo que me dejó el hábito de <strong>pensar varios pasos adelante</strong>,
-        analizar patrones y disfrutar resolviendo problemas complejos.
+      <p class="text-xl sm:text-2xl text-accent mb-4 font-semibold">{PROFILE.title}</p>
+      <p class="max-w-3xl mx-auto mb-8 text-lg sm:text-xl md:text-2xl leading-relaxed text-slate-700 dark:text-slate-400">
+        {
+          PROFILE.description.map((part) =>
+            typeof part === "string" ? (
+              part
+            ) : (
+              <strong class="font-semibold text-slate-800 dark:text-slate-50">{part.strong}</strong>
+            ),
+          )
+        }
       </p>
     </div>
 
     <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-bounce-in">
-      <a
-        href={PROFILE.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-gradient inline-block"
-      >
+      <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="btn-gradient inline-block">
         Ver GitHub
       </a>
-      <a
-        href={`mailto:${PROFILE.email}`}
-        class="btn-outlined inline-block"
-      >
-        Contactar
-      </a>
+      <a href={`mailto:${PROFILE.email}`} class="btn-outlined inline-block">Contactar</a>
     </div>
 
     <div class="animate-float mt-20">
-      <svg
-        class="w-6 h-6 mx-auto text-accent"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M19 14l-7 7m0 0l-7-7m7 7V3"
-        ></path>
+      <svg class="w-6 h-6 mx-auto text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
       </svg>
     </div>
   </div>
 </section>
 
-<style>
-  .hero-network {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  .hero-description strong {
-    color: #1e293b;
-    font-weight: 600;
-  }
-
-  :global(.dark) .hero-description strong {
-    color: #f8fafc;
-  }
-</style>
-
 <script>
-  const canvas = document.querySelector<HTMLCanvasElement>('.hero-network');
-  const section = canvas?.closest('section');
-  const context = canvas?.getContext('2d');
+  import { initHeroNetwork } from "../../scripts/heroNetwork";
 
-  if (canvas && section && context) {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const pointer = { x: -1000, y: -1000 };
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-    let visible = true;
-    let points: { x: number; y: number; vx: number; vy: number }[] = [];
-
-    function resize() {
-      const bounds = section!.getBoundingClientRect();
-      width = bounds.width;
-      height = bounds.height;
-      const scale = Math.min(devicePixelRatio || 1, 2);
-      canvas!.width = Math.round(width * scale);
-      canvas!.height = Math.round(height * scale);
-      context!.setTransform(scale, 0, 0, scale, 0, 0);
-      const isDark = document.documentElement.classList.contains('dark');
-      const count = isDark
-        ? Math.min(100, Math.round(width * height / 18000))
-        : Math.min(130, Math.round(width * height / 11000));
-      points = Array.from({ length: count }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-      }));
-      render();
-    }
-
-    function draw() {
-      context!.clearRect(0, 0, width, height);
-      const isDark = document.documentElement.classList.contains('dark');
-      const color = isDark ? '96, 165, 250' : '37, 99, 190';
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        if (!motion.matches) {
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-        }
-        context!.fillStyle = `rgba(${color}, ${isDark ? 0.6 : 0.75})`;
-        context!.beginPath(); context!.arc(p.x, p.y, 1.8, 0, Math.PI * 2); context!.fill();
-        for (let j = i + 1; j < points.length; j++) {
-          const other = points[j];
-          const distance = Math.hypot(p.x - other.x, p.y - other.y);
-          if (distance < 120) {
-            context!.strokeStyle = `rgba(${color}, ${(isDark ? 0.35 : 0.48) * (1 - distance / 120)})`;
-            context!.beginPath(); context!.moveTo(p.x, p.y); context!.lineTo(other.x, other.y); context!.stroke();
-          }
-        }
-        const distance = Math.hypot(p.x - pointer.x, p.y - pointer.y);
-        if (distance < 160) {
-          context!.strokeStyle = `rgba(${color}, ${(isDark ? 0.5 : 0.6) * (1 - distance / 160)})`;
-          context!.beginPath(); context!.moveTo(p.x, p.y); context!.lineTo(pointer.x, pointer.y); context!.stroke();
-        }
-      }
-      if (!motion.matches && visible && !document.hidden) frame = requestAnimationFrame(draw);
-    }
-
-    function render() {
-      cancelAnimationFrame(frame);
-      if (visible && !document.hidden) draw();
-    }
-
-    section.addEventListener('pointermove', (event) => {
-      const bounds = canvas.getBoundingClientRect();
-      pointer.x = event.clientX - bounds.left; pointer.y = event.clientY - bounds.top;
-      if (motion.matches) render();
-    });
-    section.addEventListener('pointerleave', () => {
-      pointer.x = -1000; pointer.y = -1000;
-      if (motion.matches) render();
-    });
-    new ResizeObserver(resize).observe(section);
-    new MutationObserver(resize).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; render(); }).observe(section);
-    motion.addEventListener('change', render);
-    document.addEventListener('visibilitychange', render);
-  }
+  initHeroNetwork();
 </script>

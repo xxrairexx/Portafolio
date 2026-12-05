@@ -1,22 +1,55 @@
 ---
-import ProjectCard from '../cards/ProjectCard.astro';
-import { PROJECTS } from '../../data/portfolio.ts';
+import ProjectCard from "../cards/ProjectCard.astro";
+import Section from "../ui/Section.astro";
+import { PROJECTS } from "../../data";
+
+const featured = PROJECTS.slice(0, 3);
+const fourthProject = PROJECTS[3];
+const mobileMore = PROJECTS.slice(3);
+const mediumMore = PROJECTS.slice(4);
+const largeMore = PROJECTS.slice(3);
+const gridClass = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8";
 ---
 
-<section id="projects" class="py-20 bg-white/30 dark:bg-slate-950/20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="section-title">Proyectos Destacados</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {PROJECTS.slice(0, 3).map((project, index) => <ProjectCard {...project} index={index} />)}
-    </div>
-    {PROJECTS.length > 3 && (
-      <details class="mt-8">
-        <summary class="btn-outlined w-fit mx-auto cursor-pointer">Ver m&aacute;s proyectos</summary>
-        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {PROJECTS.slice(3).map(project => <ProjectCard {...project} />)}
+<Section id="projects" title="Proyectos Destacados">
+  <div class={gridClass}>
+    {featured.map((project) => <ProjectCard {...project} />)}
+    {
+      fourthProject && (
+        <div class="hidden md:block lg:hidden">
+          <ProjectCard {...fourthProject} />
+        </div>
+      )
+    }
+  </div>
+  {
+    mobileMore.length > 0 && (
+      <details class="mt-8 md:hidden">
+        <summary class="btn-outlined w-fit mx-auto cursor-pointer">Ver más proyectos</summary>
+        <div class:list={["mt-6", gridClass]}>
+          {mobileMore.map((project) => <ProjectCard {...project} />)}
         </div>
       </details>
-    )}
-  </div>
-</section>
+    )
+  }
+  {
+    mediumMore.length > 0 && (
+      <details class="mt-8 hidden md:block lg:hidden">
+        <summary class="btn-outlined w-fit mx-auto cursor-pointer">Ver más proyectos</summary>
+        <div class:list={["mt-6", gridClass]}>
+          {mediumMore.map((project) => <ProjectCard {...project} />)}
+        </div>
+      </details>
+    )
+  }
+  {
+    largeMore.length > 0 && (
+      <details class="mt-8 hidden lg:block">
+        <summary class="btn-outlined w-fit mx-auto cursor-pointer">Ver más proyectos</summary>
+        <div class:list={["mt-6", gridClass]}>
+          {largeMore.map((project) => <ProjectCard {...project} />)}
+        </div>
+      </details>
+    )
+  }
+</Section>

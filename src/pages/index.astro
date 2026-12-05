@@ -1,50 +1,16 @@
 ---
-import Layout from '../layouts/Layout.astro';
-
-// Secciones
-import Hero from '../components/sections/Hero.astro';
-import Experience from '../components/sections/Experience.astro';
-import Projects from '../components/sections/Projects.astro';
-import Skills from '../components/sections/Skills.astro';
-import Contact from '../components/sections/Contact.astro';
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import Experience from "../components/sections/Experience.astro";
+import Projects from "../components/sections/Projects.astro";
+import Skills from "../components/sections/Skills.astro";
+import Contact from "../components/sections/Contact.astro";
 ---
 
-<Layout title="Jaider Julian | Desarrollador Frontend">
-	<Hero />
-	<Experience />
-	<Projects />
-	<Skills />
-	<Contact />
-
-	<!-- Back to top button -->
-	<button
-		id="backToTop"
-		class="fixed bottom-8 right-8 p-3 bg-white text-slate-900 rounded-full opacity-0 pointer-events-none transition-all duration-300 hover:scale-110 z-40 shadow-lg"
-		aria-label="Volver al inicio"
-	>
-		<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7-7m0 0l-7 7m7-7v12"></path>
-		</svg>
-	</button>
-
-	<script>
-		const backToTopBtn = document.getElementById('backToTop');
-
-		if (backToTopBtn) {
-			window.addEventListener('scroll', () => {
-				if (window.scrollY > 300) {
-					backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
-					backToTopBtn.classList.add('opacity-100');
-				} else {
-					backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
-					backToTopBtn.classList.remove('opacity-100');
-				}
-			});
-
-			backToTopBtn.addEventListener('click', () => {
-				window.scrollTo({ top: 0, behavior: 'smooth' });
-			});
-		}
-	</script>
+<Layout>
+  <Hero />
+  <Experience />
+  <Projects />
+  <Skills />
+  <Contact />
 </Layout>
-

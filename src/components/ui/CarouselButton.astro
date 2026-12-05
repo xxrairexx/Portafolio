@@ -1,0 +1,53 @@
+---
+interface Props {
+  direction: -1 | 1;
+  label: string;
+  controls: string;
+}
+
+const { direction, label, controls } = Astro.props;
+---
+
+<button
+  type="button"
+  class="carousel-btn"
+  data-direction={direction}
+  aria-label={label}
+  aria-controls={controls}
+>
+  <svg
+    aria-hidden="true"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    style={direction === -1 ? "transform: rotate(180deg)" : undefined}
+  >
+    <path d="M4 12h16m-7-7 7 7-7 7" />
+  </svg>
+</button>
+
+<style>
+  .carousel-btn {
+    touch-action: manipulation;
+    user-select: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: rgb(var(--accent-primary));
+    border: 1px solid rgb(var(--accent-primary) / 0.45);
+    background: rgb(var(--accent-primary) / 0.08);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 12px rgb(59 130 246 / 0.18);
+  }
+
+  .carousel-btn:is(:hover, :focus-visible) {
+    background: rgb(var(--accent-primary) / 0.16);
+  }
+</style>
