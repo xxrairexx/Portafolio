@@ -31,7 +31,7 @@ export const PROFILE: Profile = {
 
 // Metadatos del sitio (título y descripción por defecto de las páginas).
 export const SITE = {
-  title: `${PROFILE.name} | ${PROFILE.role}`,
+  title: `Portafolio de ${PROFILE.name}`,
   description:
     'Portafolio de Jaider Quintero, estudiante de Ingeniería de Sistemas en la UIS y creador de aplicaciones independientes. Conoce sus proyectos, experiencia y tecnologías.',
 };

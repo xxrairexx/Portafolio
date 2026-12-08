@@ -16,8 +16,8 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     role: 'Creador de aplicaciones independientes',
-    company: 'Proyectos propios',
+    company: 'Proyectos Creados',
     description:
-      'Diseño y desarrollo de aplicaciones independientes como Flota Abisal, Jelly X y SurtiYa Colombia.',
+      'Diseño y desarrollo de aplicaciones (prototipos) independientes como Flota Abisal, Jelly X y SurtiYa Colombia. Estas apalicacion proyecto con el objetivo de aprender y mejorar mis habilidades en el desarrollo de software.',
   },
 ];
